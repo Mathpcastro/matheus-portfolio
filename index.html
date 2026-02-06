@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matheus da IA | Dev & Criador de Conteúdo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 50%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(99,102,241,0.2);
+            border: 1px solid rgba(99,102,241,0.4);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #818cf8;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #818cf8 50%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 35px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: #fff;
+            box-shadow: 0 10px 40px rgba(99,102,241,0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(99,102,241,0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.2);
+            color: #fff;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.4);
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 80px 0;
+            background: rgba(0,0,0,0.3);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #6366f1;
+            margin-bottom: 10px;
+        }
+        
+        .stat-item p {
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* Projects Section */
+        .projects {
+            padding: 100px 0;
+            background: rgba(0,0,0,0.2);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .project-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .project-card p {
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+        
+        .project-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: #6366f1;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #64748b;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .social-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #6366f1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">🚀 Dev IA-First & Criador de Conteúdo</span>
+            <h1>Matheus da IA</h1>
+            <p class="subtitle">Programando com inteligência artificial há 2 anos. Transformando ideias em código sem escrever uma linha tradicional.</p>
+            <div class="cta-buttons">
+                <a href="https://youtube.com/@matheusdaia" target="_blank" class="btn btn-primary">Ver Canal no YouTube</a>
+                <a href="https://github.com/Mathpcastro" target="_blank" class="btn btn-secondary">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>24K+</h3>
+                    <p>Inscritos no YouTube</p>
+                </div>
+                <div class="stat-item">
+                    <h3>R$450</h3>
+                    <p>MRR do meuguia.dev</p>
+                </div>
+                <div class="stat-item">
+                    <h3>2+</h3>
+                    <p>Anos com IA</p>
+                </div>
+                <div class="stat-item">
+                    <h3>∞</h3>
+                    <p>Projetos Criados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Mim</h2>
+            <div class="about-content">
+                <p>Eu sou o Matheus, tenho 28 anos e estou no meio de uma transição entre criador de conteúdo, desenvolvedor IA-first e educador. Há 2 anos descobri o poder da programação guiada por IA e nunca mais programei do jeito tradicional.</p>
+                <br>
+                <p>Crio conteúdo sobre como usar IA pra programar mais rápido, construir SaaS e escalar produtos digitais. Meu projeto atual, <strong>meuguia.dev</strong>, já gera renda recorrente e prova que é possível construir software sem ser dev tradicional.</p>
+                <br>
+                <p>Acredito que o futuro do desenvolvimento não é escrever mais código, mas saber direcionar IAs pra construir o que importa.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects">
+        <div class="container">
+            <h2 class="section-title">Projetos</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>meuguia.dev</h3>
+                    <p>SaaS de guias e tutoriais de programação com IA. Construído do zero usando ferramentas como Cursor, Claude e Vercel.</p>
+                    <div class="project-stats">
+                        <span>R$ 450 MRR</span>
+                        <span>Em crescimento</span>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <h3>Canal Matheus da IA</h3>
+                    <p>Conteúdo educacional sobre programação com IA, tutoriais práticos e cases reais de construção de produtos digitais.</p>
+                    <div class="project-stats">
+                        <span>24K+ inscritos</span>
+                        <span>YouTube</span>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <h3>Jarbas Assistant</h3>
+                    <p>Meu assistente digital pessoal que me ajuda com automação, criação de conteúdo, programação e gestão de projetos.</p>
+                    <div class="project-stats">
+                        <span>AI Agent</span>
+                        <span>OpenClaw</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://youtube.com/@matheusdaia" target="_blank">YouTube</a>
+                <a href="https://github.com/Mathpcastro" target="_blank">GitHub</a>
+                <a href="https://twitter.com/oMatheusdaIA" target="_blank">Twitter/X</a>
+            </div>
+            <p>&copy; 2026 Matheus da IA. Construído com 🤖 + ❤️</p>
+        </div>
+    </footer>
+</body>
+</html>
